@@ -1,23 +1,27 @@
-# CyberQuest - Web Cybersecurity Learning Game
+# CyberQuest V2 - Cybersecurity Training Game
 
-CyberQuest is a small web-based cybersecurity learning game built using HTML, CSS, and JavaScript.
+CyberQuest V2 is an interactive cybersecurity learning simulation built using HTML, CSS, and JavaScript.
 
 ## Features
-- Password Strength Training
-- Phishing Detection Game
-- SQL Injection Quiz
-- Port Scan Simulation
-- Final Score & Certification Message
+- Agent login system (LocalStorage)
+- Hacker terminal UI
+- Timer-based missions
+- XP & ranking system
+- Leaderboard system (Top 10)
+- 5 cybersecurity missions
+
+## Missions
+1. Password Audit
+2. Phishing Detection
+3. SQL Injection Defense
+4. Port Scan Simulation
+5. Firewall Lockdown
 
 ## How to Run
-1. Download the project
-2. Open `index.html` in your browser
+Open `index.html` in your browser.
 
-## Learning Topics
-- Strong password rules
-- Identifying phishing attacks
-- SQL injection basics
-- Network port awareness
+## Deployment
+Enable GitHub Pages in repo settings to host online.
 
 ## License
-Free to use for learning and portfolio projects.
+Free for learning and portfolio use.

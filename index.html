@@ -1,96 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>CyberQuest - Hacker Training Game</title>
+  <title>CyberQuest V2 - Hacker Training</title>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
 
   <header>
-    <h1>🛡️ CyberQuest</h1>
-    <p>Cybersecurity Training Game (Web-Based)</p>
+    <h1>🛡️ CyberQuest V2</h1>
+    <p id="welcomeText">Cybersecurity Training Simulation</p>
   </header>
 
   <main class="container">
-    
-    <section id="intro" class="card active">
-      <h2>Welcome Agent</h2>
-      <p>
-        Your mission is to pass 5 cybersecurity challenges.
-        Earn points and become a certified Cyber Defender.
-      </p>
-      <button onclick="startGame()">Start Training</button>
+
+    <!-- LOGIN -->
+    <section id="login" class="card active">
+      <h2>Agent Login</h2>
+      <p>Enter your agent name to start training.</p>
+
+      <input type="text" id="usernameInput" placeholder="Agent Name"/>
+      <button onclick="login()">Enter Simulation</button>
+      <p id="loginMsg"></p>
     </section>
 
-    <section id="level1" class="card">
-      <h2>Level 1: Password Strength</h2>
-      <p>Enter a password and test its strength.</p>
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="card">
+      <h2>Training Dashboard</h2>
 
-      <input type="text" id="passwordInput" placeholder="Enter password"/>
-      <button onclick="checkPassword()">Check Strength</button>
-
-      <p id="passwordResult"></p>
-      <button id="next1" class="hidden" onclick="nextLevel(2)">Next Level</button>
-    </section>
-
-    <section id="level2" class="card">
-      <h2>Level 2: Phishing Detection</h2>
-      <p>Select the phishing email.</p>
-
-      <div class="options">
-        <button onclick="checkPhishing(0)">Email A: "Your bank statement is ready."</button>
-        <button onclick="checkPhishing(1)">Email B: "URGENT! Verify your password now!"</button>
-        <button onclick="checkPhishing(2)">Email C: "Meeting notes attached."</button>
+      <div class="stats">
+        <p>👤 Agent: <span id="agentName"></span></p>
+        <p>⭐ XP: <span id="xpValue">0</span></p>
+        <p>🏆 Rank: <span id="rankValue">Rookie</span></p>
+        <p>⏱️ Time Left: <span id="timerValue">60</span>s</p>
       </div>
 
-      <p id="phishingResult"></p>
-      <button id="next2" class="hidden" onclick="nextLevel(3)">Next Level</button>
+      <button onclick="startLevel(1)">Start Mission</button>
+      <button onclick="showLeaderboard()">View Leaderboard</button>
+      <button onclick="logout()">Logout</button>
     </section>
 
-    <section id="level3" class="card">
-      <h2>Level 3: SQL Injection Defense</h2>
-      <p>Which input is a SQL Injection attempt?</p>
+    <!-- TERMINAL -->
+    <section id="terminal" class="card">
+      <h2>🖥️ Cyber Terminal</h2>
+      <div class="terminal-box" id="terminalOutput"></div>
 
-      <div class="options">
-        <button onclick="checkSQL(0)">admin123</button>
-        <button onclick="checkSQL(1)">' OR '1'='1</button>
-        <button onclick="checkSQL(2)">hello_world</button>
-      </div>
+      <input type="text" id="terminalInput" placeholder="Type command..." />
+      <button onclick="handleCommand()">Execute</button>
 
-      <p id="sqlResult"></p>
-      <button id="next3" class="hidden" onclick="nextLevel(4)">Next Level</button>
+      <p id="terminalHint"></p>
+      <button id="nextBtn" class="hidden" onclick="nextMission()">Next Mission</button>
     </section>
 
-    <section id="level4" class="card">
-      <h2>Level 4: Port Scan Simulation</h2>
-      <p>Click scan to detect open ports.</p>
-
-      <button onclick="scanPorts()">Scan Target</button>
-
-      <ul id="portResults"></ul>
-      <p id="portHint"></p>
-
-      <button id="next4" class="hidden" onclick="nextLevel(5)">Next Level</button>
+    <!-- LEADERBOARD -->
+    <section id="leaderboard" class="card">
+      <h2>🏆 Leaderboard</h2>
+      <ul id="leaderboardList"></ul>
+      <button onclick="goDashboard()">Back</button>
     </section>
 
-    <section id="level5" class="card">
-      <h2>Final Level: Certification</h2>
-      <p>Congratulations agent. Your final score:</p>
-
-      <h3 id="finalScore"></h3>
-      <p id="finalMessage"></p>
-
-      <button onclick="restartGame()">Restart Training</button>
+    <!-- FINAL -->
+    <section id="final" class="card">
+      <h2>🎖️ Mission Completed</h2>
+      <h3 id="finalXP"></h3>
+      <p id="finalRank"></p>
+      <button onclick="saveScore()">Save Score</button>
+      <button onclick="goDashboard()">Back to Dashboard</button>
     </section>
 
   </main>
 
   <footer>
-    <p>CyberQuest © 2026 | Learn Cybersecurity the Fun Way</p>
+    <p>CyberQuest V2 © 2026 | Hacker Training Simulator</p>
   </footer>
 
+  <script src="data/questions.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
